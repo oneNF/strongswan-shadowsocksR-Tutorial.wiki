@@ -1,4 +1,4 @@
-1、安装strongswan
+1、安装strongswan (5.7.2)
 yum install strongswan
 
 2、创建证书
