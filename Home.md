@@ -1,1 +1,1 @@
-Welcome to the strongswan-Tutorial wiki!
+Welcome to the strongswan-shadowsocksR-Tutorial wiki!
