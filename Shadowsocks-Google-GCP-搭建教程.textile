@@ -9,22 +9,18 @@
 5.安装并写入日志：  ./shadowsocksR.sh 2>&1 | tee shadowsocksR.log
 
 依次复制以上命令，粘贴到命令行执行即可
-
-连接ss服务器上网
+注意以下几点
+1.安装途中会提示需要输入ssr的连接 密码 和 端口:(例:8388)
+2.填完 密码 和 端口 两个参数之后，其他后面的可以按enter默认设置
+3.当安装完成，会在页面显示IP, Password, Protocol等信息，记得存档
 
 下载ss客户端 mac电脑版，忽略下载地址包含的（shadowsocks-iOS），这个是作者没有注明是mac版的路径：
 下载页面：https://github.com/shadowsocks/shadowsocks-iOS/releases/latest
-
 下载地址：https://github.com/shadowsocks/shadowsocks-iOS/releases/download/2.6.3/ShadowsocksX-2.6.3.dmg
-
 windows电脑版下载页面：https://github.com/shadowsocks/shadowsocks-windows/releases
-
 windows电脑版下载地址：https://github.com/shadowsocks/shadowsocks-windows/releases/download/4.0.10/Shadowsocks-4.0.10.zip
-
 ios项目需要xcode开发者账号编译（这个才是ios手机版的）：https://github.com/sheng/ladder-ios
-
 android手机版 下载页面：https://github.com/shadowsocks/shadowsocks-android/releases
-
 Android手机下载地址：https://github.com/shadowsocks/shadowsocks-android/releases/download/v4.6.1/shadowsocks--universal-4.6.1.apk
 
 参考 https://my.oschina.net/u/924639/blog/1594144 https://lvii.gitbooks.io/outman/content/ http://www.nihon.studio/internet/121.html
