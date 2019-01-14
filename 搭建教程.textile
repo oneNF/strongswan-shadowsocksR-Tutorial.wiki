@@ -87,7 +87,7 @@ systemctl enable strongswan
 systemctl start strongswan
 
 9.打开所属平台开放服务器端口（如：阿里云/google cloud platform）
-添加防火墙规则 500-4500 优先最高
+添加防火墙规则 500-4500 优先级最高
 
 9.Android/Ios/Mac/Windows 
 下载证书 ca.key.pem 文件
