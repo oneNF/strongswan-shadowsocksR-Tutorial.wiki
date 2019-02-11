@@ -51,6 +51,31 @@ rekey = no #不自动重置密钥
 fragmentation = yes #开启IKE 消息分片
 auto = add #当服务启动时, 应该如何处理这个连接项. add 添加到连接表中.
 
+修改dns 
+vi /etc/strongswan/strongswan.d/charon.conf
+
+charon {
+    duplicheck_enable = no #同时连接多个设备,把冗余检查关闭.
+ 
+    # windows 公用 dns
+    dns1 = 8.8.8.8
+    dns2 = 8.8.4.4
+}
+
+vi /etc/strongswan/strongswan.conf
+charon {
+        load_modular = yes
+        duplicheck_enable = no
+        compress = yes
+        plugins {
+                include strongswan.d/charon/*.conf
+        }
+        dns1 = 8.8.8.8
+        nbns1 =8.8.4.4
+}
+include strongswan.d/*.conf
+
+
 5、配置用户和密码
 vi /etc/strongswan/ipsec.secrets
 
@@ -77,7 +102,7 @@ net.ipv4.ip_forward = 1
 firewall-cmd —permanent —add-port=500-4500/udp
 firewall-cmd —permanent —add-masquerade
 
-自动调整MTU-MSS
+调整MTU-MSS
 查看：vi /etc/firewalld/direct.xml
 执行：firewall-cmd —permanent —direct —add-rule ipv4 filter FORWARD 0 -p tcp -i eth0 -j TCPMSS —syn —set-mss 1299
 
