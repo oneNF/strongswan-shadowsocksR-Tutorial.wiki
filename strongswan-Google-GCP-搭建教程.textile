@@ -78,7 +78,8 @@ firewall-cmd —permanent —add-port=500-4500/udp
 firewall-cmd —permanent —add-masquerade
 
 自动调整MTU-MSS
-firewall-cmd —permanent —direct —add-rule ipv4 filter FORWARD 0 -p tcp -i eth0 -j TCPMSS —syn —set-mss 1299
+查看：vi /etc/firewalld/direct.xml
+执行：firewall-cmd —permanent —direct —add-rule ipv4 filter FORWARD 0 -p tcp -i eth0 -j TCPMSS —syn —set-mss 1299
 
 8.启动
 systemctl enable firewalld
