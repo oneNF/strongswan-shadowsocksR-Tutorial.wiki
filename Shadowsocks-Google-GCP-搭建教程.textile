@@ -26,7 +26,8 @@ Android手机下载地址：https://github.com/shadowsocks/shadowsocks-android/r
 ShadowsocksR开启多用户：
 vi /etc/shadowsocks.json
 删除： ”server_port“:8888 和  "password":"1234"
-添加： "port_password":{
+添加： 
+"port_password":{
              "8881":"1234",
               "8882":"4321"
          }
