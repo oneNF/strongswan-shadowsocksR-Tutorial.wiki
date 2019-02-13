@@ -27,9 +27,9 @@ ShadowsocksR开启多用户：
 vi /etc/shadowsocks.json
 删除： ”server_port“:8888 和  "password":"1234"
 添加： "port_password":{
-            "8881":"1234",
-            "8882":"4321"
-      }
+             "8881":"1234",
+              "8882":"4321"
+         }
 重启ShadowsocksR ：/etc/init.d/shadowsocks restart
 
 1.卸载ShadowsocksR 命令：./shadowsocksR.sh uninstall   然后输入 y 即可
