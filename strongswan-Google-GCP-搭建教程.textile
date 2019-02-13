@@ -1,5 +1,5 @@
 1、安装strongswan (Linux strongSwan U5.7.1/K3.10.0-957.1.3.el7.×86_64)
-yum install strongswan U5.7.1/K3.10.0-957.1.3.el7.×86_64
+yum install strongswan 
 
 2、创建证书
 strongswan pki —gen —outform pem > ca.key.pem
