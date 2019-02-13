@@ -103,6 +103,7 @@ firewall-cmd —permanent —add-port=500-4500/udp
 firewall-cmd —permanent —add-masquerade
 
 调整MTU-MSS
+添加GRE，否则隧道失败：firewall-cmd --permanent --direct --add-rule ipv4 filter INPUT 0 -p gre -j ACCEPT
 查看：vi /etc/firewalld/direct.xml
 执行：firewall-cmd —permanent —direct —add-rule ipv4 filter FORWARD 0 -p tcp -i eth0 -j TCPMSS —syn —set-mss 1299
 
