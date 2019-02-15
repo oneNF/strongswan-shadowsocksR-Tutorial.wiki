@@ -51,31 +51,6 @@ rekey = no #不自动重置密钥
 fragmentation = yes #开启IKE 消息分片
 auto = add #当服务启动时, 应该如何处理这个连接项. add 添加到连接表中.
 
-修改dns 
-vi /etc/strongswan/strongswan.d/charon.conf
-
-charon {
-    duplicheck_enable = no #同时连接多个设备,把冗余检查关闭.
- 
-    # windows 公用 dns
-    dns1 = 8.8.8.8
-    dns2 = 8.8.4.4
-}
-
-vi /etc/strongswan/strongswan.conf
-charon {
-        load_modular = yes
-        duplicheck_enable = no
-        compress = yes
-        plugins {
-                include strongswan.d/charon/*.conf
-        }
-        dns1 = 8.8.8.8
-        nbns1 =8.8.4.4
-}
-include strongswan.d/*.conf
-
-
 5、配置用户和密码
 vi /etc/strongswan/ipsec.secrets
 
@@ -85,14 +60,15 @@ ipsec.secrets – strongSwan IPsec secrets file
 : RSA server.key.pem
 #使用预设加密密钥, 越长越好
 #格式 [ ] : PSK 
-oneTT : PSK “oneTT”
+#oneTT : PSK “oneTT”
 
-#EAP 方式, 格式同 psk 相同 (用户名/密码 例：oneAA/oneTT)
+#EAP 方式, 格式同 psk 相同 (用户名/密码 例：oneAA/oneTT) 目前只使用这个方式
 oneAA : EAP “oneTT”
+oneBB : EAP “oneBB”
 
 #XAUTH 方式, 只适用于 IKEv1
 #格式 [ ] : XAUTH “”
-oneAA : XAUTH “oneTT”
+#oneAA : XAUTH “oneTT”
 
 6、开启内核转发
 vi /etc/sysctl.conf
