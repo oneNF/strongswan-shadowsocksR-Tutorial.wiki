@@ -94,7 +94,7 @@ systemctl start strongswan
 添加防火墙规则 500-4500 优先级最高
 
 9.Android/Ios/Mac/Windows 
-下载证书 ca.key.pem 文件
+下载证书 ca.cert.pem 文件
 Android：Android strongswan 客户端导入 
 IOS：以邮箱形式发送，用 Safari 浏览器登录邮箱并下载 ca.key.pem 文件 安装 并 信任，新建 vpn IKEv2连接
 Mac：双击 ca.key.pem 安装 并 信任，新建vpn IKEv2连接 
