@@ -23,7 +23,7 @@ uniqueids=never #允许多个客户端使用同一个证书
 
 conn %default #定义连接项, 命名为 %default 所有连接都会继承它
 compress = yes #是否启用压缩, yes 表示如果支持压缩会启用.
-dpdaction = hold #当意外断开后尝试的操作, hold, 保持并重连直到超时.
+dpdaction = clear #当意外断开后尝试的操作, hold, 保持并重连直到超时.
 dpddelay = 30s #意外断开后尝试重连时长
 dpdtimeout = 60s #意外断开后超时时长, 只对 IKEv1 起作用
 inactivity = 300s #闲置时长,超过后断开连接.
@@ -63,7 +63,7 @@ conn Ios_and_Mac_EAP_PSK
      right=%any
      rightauth=psk
      rightauth2=xauth
-     rightsourceip=10.1.0.0/16
+     rightsourceip=130.1.0.0/16
      auto=add
 
 5、配置用户和密码
@@ -91,7 +91,7 @@ net.ipv4.ip_forward = 1
 net.ipv6.conf.all.forwarding=1
 
 7.配置防火墙
-firewall-cmd —permanent —add-port=500-4500/udp
+<pre><code>firewall-cmd —permanent —add-port=500-4500/udp</code></pre>
 firewall-cmd —permanent —add-masquerade
 
 调整MTU-MSS
