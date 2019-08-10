@@ -55,7 +55,6 @@ conn IKEv2-EAP
 #ios 和 mac Psk连接，无需证书 (EAP账号密码及psk)
 conn Ios_and_Mac_EAP_PSK
      keyexchange=ikev1
-
      ike=aes128-aes256-sha1-modp3072-modp2048,3des-sha1-md5-modp1024,aes256-sha512-modp4096,aes128-sha256-modp3072
      esp=aes128-sha1,aes256-sha256_96,3des-sha1,aes256-sha1
      left=%defaultroute
@@ -116,6 +115,7 @@ include strongswan.d/*.conf</code></pre>
 
 5-1.(新版)打开另一连接窗口 显示strongswan 所产生的日志
 <pre><code>journalctl -f -u strongswan</code></pre>
+<pre><code>tail -f /var/log/messages</code></pre>
 
 6、配置用户和密码
 <pre><code>vi /etc/strongswan/ipsec.secrets</code></pre>
@@ -124,23 +124,31 @@ include strongswan.d/*.conf</code></pre>
 #使用证书验证时的服务器端私钥
 #格式 : RSA <private key file> [ <passphrase> | %prompt ]
 : RSA server.key.pem
- 
+
 #使用预设加密密钥, 越长越好
 #格式 [ <id selectors> ] : PSK <secret>
-: PSK "oneAA123456"
- 
+: PSK "pOneCA123456"
+
 #EAP 方式, 格式同 psk 相同 (用户名/密码 例：oneAA/oneTT)
-eOneAA : EAP "eOneTT"
- 
+eMacCA : EAP "eMacCA"
+eIosCA : EAP "eIosCA"
+eNexusCA : EAP "eNexusCA"
+eMeiZuCA : EAP "eMeiZuCA"
+
 #XAUTH 方式, 只适用于 IKEv1
 #格式 [ <servername> ] <username> : XAUTH "<password>"
-xOneAA : XAUTH "xOneTT"</code></pre>
+xMacCA : XAUTH "xMacCA"
+xIosCA : XAUTH "xIosCA"
+xNexusCA : XAUTH "xNexusCA"
+xMeiZuCA : XAUTH "xMeiZuCA"</code></pre>
 
 7、开启内核转发
 <pre><code>vi /etc/sysctl.conf</code></pre>
 
 <pre><code>net.ipv4.ip_forward = 1
 net.ipv6.conf.all.forwarding=1</code></pre>
+
+<pre><code>sysctl -p</code></pre>
 
 8、Google Could配置防火墙：（ GCP专用，阿里云不用配置此项）
 
