@@ -53,6 +53,7 @@ conn IKEv2-EAP
     auto = add  #当服务启动时, 应该如何处理这个连接项. add 添加到连接表中.
  
 #ios 和 mac Psk连接，无需证书 (EAP账号密码及psk)
+#android Psk 连接，无需证书（XAUTH账户密码及psk）
 conn Ios_and_Mac_EAP_PSK
      keyexchange=ikev1
      ike=aes128-aes256-sha1-modp3072-modp2048,3des-sha1-md5-modp1024,aes256-sha512-modp4096,aes128-sha256-modp3072
