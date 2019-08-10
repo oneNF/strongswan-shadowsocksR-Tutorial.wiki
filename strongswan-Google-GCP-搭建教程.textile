@@ -214,3 +214,6 @@ Android：Android strongswan 客户端导入
 IOS：以邮箱形式发送，用 Safari 浏览器登录邮箱并下载 ca.cert.pem 文件 安装 并 信任，新建 vpn IKEv2连接
 Mac：双击 ca.key.pem 安装 并 信任，新建vpn IKEv2连接 
 Windows:暂无
+
+XauthPSK 连接： Android 使用 XAUTH 账户密码及psk 连接
+            Mac 和 Ios 使用 EAP 账户密码及psk 连接
