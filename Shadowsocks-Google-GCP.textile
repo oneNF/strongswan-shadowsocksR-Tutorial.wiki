@@ -1,7 +1,7 @@
 1.切换到
 <pre><code>root sudo -i</code></pre>
 
-2.注：安装wget 命令（可选）
+2.注：CentOS7必须安装wget 命令（可选）
 <pre><code> yum -y install wget</code></pre>
 
 3.下载命令文件：
