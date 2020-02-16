@@ -20,7 +20,9 @@
 
 重启 shadowsocksR 服务
 <pre><code>/etc/init.d/shadowsocks restart</code></pre>
-  
+
+如果不能访问google ,则修改端口、
+<pre><code>vi /etc/shadowsocks.json</code></pre>
 
 依次复制以上命令，粘贴到命令行执行即可
 注意以下几点
